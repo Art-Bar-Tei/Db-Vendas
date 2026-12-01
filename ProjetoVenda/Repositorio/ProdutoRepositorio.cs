@@ -1,5 +1,6 @@
-﻿using MySqlConnector;
-using ProjetoVenda.database;
+﻿using db_vendas.database;
+using MySqlConnector;
+
 using ProjetoVenda.model;
 using System;
 using System.Collections.Generic;

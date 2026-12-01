@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using DotNetEnv;
 
-namespace ProjetoVenda.database
+namespace db_vendas.database
 {
     internal static class BancoDeDados
     {

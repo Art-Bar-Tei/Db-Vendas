@@ -2,9 +2,10 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Data;
-using ProjetoVenda.database;
+
 using ProjetoVenda.model;
 using MySqlConnector;
+using db_vendas.database;
 
 namespace ProjetoVenda.repository
 {

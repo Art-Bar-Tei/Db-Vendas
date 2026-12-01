@@ -1,5 +1,9 @@
-﻿using ProjetoVenda.controller;
+﻿using ProjetoVenda.controle;
+using ProjetoVenda.controller;
+using ProjetoVenda.controller;
 using ProjetoVenda.model;
+using QuestPDF.Fluent;
+using QuestPDF.Infrastructure;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -29,10 +33,12 @@ namespace ProjetoVenda.view
             if (adm)
             {
                 this.btnCadFuncionario.Enabled = true;
+                this.btnRelatorio.Enabled = true;
             }
             else
             {
                 this.btnCadFuncionario.Enabled = false;
+                this.btnRelatorio.Enabled = false;
             }
             lblUsername.Text = controller.usuarioAutenticado()?.nome ?? "";
 
@@ -89,5 +95,17 @@ namespace ProjetoVenda.view
             exibirFormulario(frm);
         }
 
+        private void btnRelatorio_Click(object sender, EventArgs e)
+        {
+           
+            
+
+            Relatorio relatorio = new Relatorio();
+
+            VendaControle vendaControle = new VendaControle();
+            List<Venda> lista = vendaControle.listarVendas(10, 2026);
+            var documento = relatorio.gerarRelatorioMensal(lista);
+            relatorio.salvarPdf(documento);
+        }
     }
 }

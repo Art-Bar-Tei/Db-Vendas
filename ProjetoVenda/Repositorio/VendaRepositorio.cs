@@ -1,9 +1,13 @@
-﻿using MySqlConnector;
-using ProjetoVenda.database;
+﻿using db_vendas.database;
+using MySqlConnector;
+
 using ProjetoVenda.model;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
+using static System.ComponentModel.Design.ObjectSelectorEditor;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace ProjetoVenda.repository
 {
@@ -42,8 +46,8 @@ namespace ProjetoVenda.repository
 
                 foreach (Item item in venda.itens)
                 {
-                    string sqlItem = @"INSERT INTO item (id_venda, id_produto)
-                                   VALUES (@id_venda, @id_produto)";
+                    string sqlItem = @"INSERT INTO item (id_venda, id_produto, quantidade, preco)
+                                   VALUES (@id_venda, @id_produto, @quantidade, @preco)";
                     using MySqlCommand cmdItem = new MySqlCommand(sqlItem, conector, transisao);
                     cmdItem.Parameters.AddWithValue("@id_venda", venda.id_venda);
                     cmdItem.Parameters.AddWithValue("@id_produto", item.id_produto);
@@ -64,7 +68,6 @@ namespace ProjetoVenda.repository
                     {
                         throw new Exception($"Erro ao atualizar a quantidade do produto {item.nome}");
                     }
-                    cmdUpdateQuantidade.ExecuteNonQuery();
                 }
                 transisao.Commit();
                 return true;
@@ -77,5 +80,67 @@ namespace ProjetoVenda.repository
             }
 
         }
+
+
+
+
+        public List<Venda> ListarVendasMes(int mes, int ano)
+        {
+            DateTime dataInicio = new DateTime(ano, mes, 1);
+            DateTime dataFim = dataInicio.AddMonths(1);
+            string sql = @"SELECT
+    v.*,
+    f.nome AS nome_funcionario,
+    i.*,
+    p.nome AS nome_produto, p.marca AS marca_produto
+FROM
+    venda v
+JOIN funcionario f ON
+    f.id_funcionario = v.id_funcionario
+JOIN item i ON
+    i.id_venda = v.id_venda
+    JOIN produto p ON p.id_produto = i.id_produto
+    WHERE v.data >= @dataInicio AND v.data < @dataFim
+    ORDER BY v.data, v.id_venda, p.id_produto;";
+            using MySqlConnection conector = BancoDeDados.PegarConexao();
+            using MySqlCommand cmd = new MySqlCommand(sql, conector);
+            cmd.Parameters.AddWithValue("@dataInicio", dataInicio);
+            cmd.Parameters.AddWithValue("@dataFim", dataFim);
+
+            MySqlDataReader cursor = cmd.ExecuteReader();
+            List<Venda> ListaDeVendas = new List<Venda>();
+            while (cursor.Read())
+            {
+                int idVenda = cursor.GetInt32("id_venda");
+                Venda? venda = ListaDeVendas.Find(v => v.id_venda == idVenda);
+                if (venda == null)
+                {
+                    venda = new Venda
+                    {
+                        id_venda = cursor.GetInt32("id_venda"),
+                        id_funcionario = cursor.GetInt32("id_funcionario"),
+                        date = cursor.GetDateTime("data"),
+                        nome_funcionario = cursor.GetString("nome_funcionario")
+                    };
+                    ListaDeVendas.Add(venda);
+                }
+                if (!cursor.IsDBNull("id_item"))
+                {
+                    Item item = new Item
+                    {
+                        id_item = cursor.GetInt32("id_item"),
+                        id_venda = idVenda,
+                        id_produto = cursor.GetInt32("id_produto"),
+                        quantidade = cursor.GetInt32("quantidade"),
+                        preco = cursor.GetInt32("preco"),
+                        nome = cursor.GetString("nome_produto"),
+                        marca = cursor.GetString("marca_produto")
+                    };
+                    venda.itens.Add(item);
+                }
+            }
+            return ListaDeVendas;
+        }
     }
 }
+

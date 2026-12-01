@@ -7,6 +7,8 @@ namespace ProjetoVenda.model
     internal class Item
     {
         public int id_item { get; set; }
+
+        public int id_venda { get; set; }
         public int id_produto { get; set; }
         public int quantidade { get; set; }
         public int preco { get; set; }
@@ -17,5 +19,7 @@ namespace ProjetoVenda.model
         public decimal valorReal => this.preco / 100m;
 
         public decimal subTotal => (this.valorReal * this.quantidade);
+
+        public DateTime data { get; internal set; }
     }
 }

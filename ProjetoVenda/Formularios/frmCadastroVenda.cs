@@ -1,4 +1,5 @@
-﻿using ProjetoVenda.Controle;
+﻿using ProjetoVenda.controle;
+using ProjetoVenda.controle;
 using ProjetoVenda.controller;
 using ProjetoVenda.model;
 using System;
@@ -102,6 +103,7 @@ namespace ProjetoVenda.view
             carregarVendas();
             configurarCarrinho();
             atualizarCarrinho();
+            
         }
 
         private void cbxProdutos_SelectedIndexChanged(object sender, EventArgs e)
@@ -172,8 +174,8 @@ namespace ProjetoVenda.view
                         ("Venda cadastrada com sucesso!", "Sucesso",
 
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    var documento = relatorio.GerarNota(this.carrinho);
-                    relatorio.SalvarPDF(documento);
+                    var documento = relatorio.gerarNota(this.carrinho);
+                    relatorio.salvarPdf(documento);
                     carrinho.Clear();
                     frmCadastroVenda_Load(this, EventArgs.Empty);
                     //relatorio.SalvarPDF();
@@ -196,13 +198,27 @@ namespace ProjetoVenda.view
 
         private void dgvCarrinho_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex == -1)
+            if (e.RowIndex < 0 || e.ColumnIndex != dgvCarrinho.Columns["colunaExcluir"].Index)
             {
                 return;
             }
-            if (this.dgvCarrinho.Columns[e.ColumnIndex].Name.Equals("colunaExcluir"))
+
+            Item item = this.carrinho[e.RowIndex];
+            Produto produto = cbxProdutos.Items
+                .Cast<Produto>()
+                .FirstOrDefault(p => p.id_produto == item.id_produto);
+
+            if (produto != null)
             {
-                ExcluirItemCarrinho(e.RowIndex);
+                produto.quantidade += item.quantidade;
+            }
+
+            this.carrinho.RemoveAt(e.RowIndex);
+            atualizarCarrinho();
+
+            if (cbxProdutos.SelectedItem is Produto produtoSelecionado)
+            {
+                cbxProdutos_SelectedIndexChanged(this, EventArgs.Empty);
             }
         }
 
