@@ -27,18 +27,33 @@ namespace ProjetoVenda.view
 
         private void btnCadastrar_Click(object sender, EventArgs e)
         {
-            string nome = this.txtNome.Text;
-            string marca = this.txtMarca.Text;
-            int preco = Convert.ToInt32(this.txtPreco.Text);
-            int quantidade = Convert.ToInt32(this.txtQuantidade.Text);
+            string? nome = this.txtNome.Text;
+            string? marca = this.txtMarca.Text;
+            
+
+            string? preco = this.txtPreco.Text;
+            
+            string? quantidade = this.txtQuantidade.Text;
+            
+
+
+            if (nome is null || string.IsNullOrWhiteSpace(marca) || preco is null || quantidade is null)
+            {
+
+                MessageBox.Show("Preencha todos os campos corretamente.",
+                    "Cadastro Produto",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+           
 
             // encapsulado os dados
             Produto product = new Produto
             {
                 nome = nome,
                 marca = marca,
-                preco = preco,
-                quantidade = quantidade
+                preco = Convert.ToInt32(preco),
+                quantidade = Convert.ToInt32(quantidade)
             };
             // Enviar os dados para a controller
             try

@@ -114,10 +114,10 @@
             // 
             // lblPrecoTotal
             // 
-            lblPrecoTotal.Anchor = AnchorStyles.Right;
+            lblPrecoTotal.Anchor = AnchorStyles.Left;
             lblPrecoTotal.AutoSize = true;
             lblPrecoTotal.Font = new Font("Segoe UI", 26F);
-            lblPrecoTotal.Location = new Point(594, -3);
+            lblPrecoTotal.Location = new Point(13, -3);
             lblPrecoTotal.Name = "lblPrecoTotal";
             lblPrecoTotal.Size = new Size(201, 47);
             lblPrecoTotal.TabIndex = 6;

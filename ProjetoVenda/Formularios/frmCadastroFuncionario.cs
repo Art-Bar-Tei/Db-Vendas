@@ -78,19 +78,29 @@ namespace ProjetoVenda.view
 
             };
 
-            bool resp = controller.CriarFuncionario(funcionario, funcionario);
+            try
+            {
+                bool resp = controller.CriarFuncionario(funcionario, funcionario);
 
-            if (resp)
-            {
-                MessageBox.Show("Funcionario Cadastrado Com Sucesso",
-                    "Cadastro Funcionario",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                limparCampos();
+                if (resp)
+                {
+                    MessageBox.Show("Funcionario Cadastrado Com Sucesso",
+                        "Cadastro Funcionario",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    limparCampos();
+                    chamarFuncionarios();
+                }
+                else
+                {
+                    MessageBox.Show("Erro ao Cadastrar Funcionario",
+                        "Cadastro Funcionario",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Erro ao Cadastrar Funcionario",
-                    "Cadastro Funcionario",
+                MessageBox.Show(ex.Message,
+                    "Erro ao Cadastrar Funcionario",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 

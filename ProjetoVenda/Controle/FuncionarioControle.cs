@@ -53,19 +53,15 @@ namespace ProjetoVenda.controller
 
         public bool CriarFuncionario(Funcionario funcionario, Funcionario funcionarios)
         {
-
             // fazer verificação se o usuario nao existe
-            // solicitar ao respository se o usuario existe
-            FuncionrioRepositorio respository = new FuncionrioRepositorio();
-            Funcionario? resp = respository.pegarPorNomeDeUsuario(funcionarios.usuario);
+            Funcionario? resp = repositorio.pegarPorNomeDeUsuario(funcionario.usuario);
             if (resp != null)
             {
                 return false;
             }
 
-            string SenhaCriptografada = BCrypt.Net.BCrypt.HashPassword(funcionarios.senha);
-           
-            return true;
+            funcionario.senha = BCrypt.Net.BCrypt.HashPassword(funcionario.senha);
+            return repositorio.createEmployee(funcionario) > 0;
         }
 
         public void deslogar()

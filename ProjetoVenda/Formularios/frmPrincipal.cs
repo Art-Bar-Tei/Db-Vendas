@@ -1,6 +1,7 @@
 ﻿using ProjetoVenda.controle;
 using ProjetoVenda.controller;
 using ProjetoVenda.controller;
+using ProjetoVenda.formulario;
 using ProjetoVenda.model;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
@@ -97,15 +98,9 @@ namespace ProjetoVenda.view
 
         private void btnRelatorio_Click(object sender, EventArgs e)
         {
-           
-            
 
-            Relatorio relatorio = new Relatorio();
-
-            VendaControle vendaControle = new VendaControle();
-            List<Venda> lista = vendaControle.listarVendas(10, 2026);
-            var documento = relatorio.gerarRelatorioMensal(lista);
-            relatorio.salvarPdf(documento);
+            frmRelatorio frm = new frmRelatorio();
+            exibirFormulario(frm);
         }
     }
 }
